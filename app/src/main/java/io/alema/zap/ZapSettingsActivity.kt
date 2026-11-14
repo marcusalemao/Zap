@@ -94,6 +94,15 @@ class ZapSettingsActivity : Activity() {
         updatedBanner()
 
         section(t("Como usar", "How to use"))
+        // Phone mode: the same inbox, on this screen. Reachable from the Nexus build too (no launcher icon there).
+        infoCard(
+            t("Conversas neste celular", "Chats on this phone"),
+            t(
+                "As mesmas conversas dos óculos, para ler, ouvir os áudios e responder pelo celular, sem abrir o WhatsApp.",
+                "The same chats as on the glasses, to read, play voice messages and reply from the phone, without opening WhatsApp.",
+            ),
+            action = t("Abrir conversas", "Open chats") to Intent(this, ZapInboxActivity::class.java),
+        )
         infoCard(
             t("Seu WhatsApp nos óculos", "Your WhatsApp on the glasses"),
             t(

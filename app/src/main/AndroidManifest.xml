@@ -54,6 +54,18 @@
             android:name=".ZapSettingsActivity"
             android:exported="true" />
 
+        <!-- Phone mode: the same inbox the glasses show, as screens you tap. Never exported;
+             the site build's launcher icon (src/site) opens the inbox, settings open it too. -->
+        <activity
+            android:name=".ZapInboxActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ZapChatActivity"
+            android:exported="false"
+            android:parentActivityName=".ZapInboxActivity"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Bridge to VisualContext: who you talk to most, counts only (never messages); empty while the switch is off. -->
         <provider
             android:name=".ZapFrequentProvider"
