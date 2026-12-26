@@ -11,6 +11,12 @@ import android.view.KeyEvent
 import com.anezium.rokidbus.client.plugin.NexusCard
 import com.anezium.rokidbus.client.plugin.NexusCardLine
 import com.anezium.rokidbus.client.plugin.NexusImage
+import com.anezium.rokidbus.client.plugin.NexusPage
+import com.anezium.rokidbus.client.plugin.NexusPageAction
+import com.anezium.rokidbus.client.plugin.NexusPageClosed
+import com.anezium.rokidbus.client.plugin.NexusPageRequest
+import com.anezium.rokidbus.client.plugin.NexusPageResult
+import com.anezium.rokidbus.client.plugin.NexusPageVisibility
 import com.anezium.rokidbus.client.plugin.NexusPluginService
 import com.anezium.rokidbus.client.plugin.NexusReader
 import com.anezium.rokidbus.client.plugin.NexusReaderAnchor
@@ -78,6 +84,29 @@ class ZapPluginService : NexusPluginService() {
     private var speechDetail: String? = null
 
     private var unobserveInbox: (() -> Unit)? = null
+
+    // --- launcher pages (Nexus 2) -------------------------------------------
+    //
+    // The inbox and each chat as launcher pages, drawn by the glasses hub with its own
+    // list, bubbles, composer and text size; the card immersion below stays for what
+    // pages cannot do (new message by voice, reactions, read-aloud, the day's digest).
+
+    private val pageHost by lazy { ZapPageHost(this) { nexusClient } }
+
+    override fun onCreate() {
+        super.onCreate()
+        pageHost.start()
+    }
+
+    override fun onDestroy() {
+        pageHost.stop()
+        super.onDestroy()
+    }
+
+    override fun onNexusPageRequest(request: NexusPageRequest): NexusPage = pageHost.onRequest(request)
+    override fun onNexusPageAction(action: NexusPageAction): NexusPageResult = pageHost.onAction(action)
+    override fun onNexusPageVisibility(visibility: NexusPageVisibility) = pageHost.onVisibility(visibility)
+    override fun onNexusPageClosed(closed: NexusPageClosed) = pageHost.onClosed(closed)
 
     override fun onNexusOpen() {
         ZapNotifier.inboxOpen = true

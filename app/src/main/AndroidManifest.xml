@@ -115,6 +115,8 @@
             <meta-data android:name="com.anezium.rokidbus.plugin.SKILLS" android:resource="@raw/nexus_skills" />
             <meta-data android:name="com.anezium.rokidbus.plugin.SETTINGS_ACTIVITY" android:value=".ZapSettingsActivity" />
             <meta-data android:name="com.anezium.rokidbus.plugin.LAUNCHABLE" android:value="true" />
+            <!-- Launcher pages (Nexus 2): the inbox and each chat drawn by the glasses hub. Not a capability. -->
+            <meta-data android:name="rokidbus.plugin.pages" android:value="1" />
         </service>
         <!-- Invisible: lights the screen and steps past a lock screen that needs no PIN
              (Smart Lock trusting the glasses), then opens WhatsApp. Never exported. -->
